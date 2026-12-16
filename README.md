@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong>I build multiplayer games, Telegram apps and the backend systems they run on.</strong>
+  <strong>I build multiplayer games, Telegram apps and tools for AI coding agents.</strong>
 </p>
 
 <p align="center">
@@ -11,89 +11,42 @@
   <img src="https://komarev.com/ghpvc/?username=marcshyne&label=PROFILE+VIEWS&color=155EEF&style=flat-square" alt="Profile views" />
 </p>
 
-## Selected systems
+## Selected projects
 
-<table>
-<tr>
-<td colspan="2" valign="top">
+### Slam Caps · Telegram game
 
-### Investment Core — multi-project game platform
+Swipe down to slam a stack of caps against the floor. You keep the ones that land face up. Taller stacks need a harder throw, and hitting at an angle costs you flips.
 
-A shared backend and admin console for building distinct web and Telegram games. Each project has its own database, participants, economy and configurable mechanics; independent frontends connect through project-scoped APIs.
+I wrote the physics model that both the server and the 3D client use to resolve each throw. Players can trade duplicates, enter weekend tournaments and collect **135 caps across 15 series**.
 
-The admin console can copy a project's configuration into a clean sandbox for testing. Inventory, quests, shops and seasonal rewards share server-side accounting. Three local game implementations cover life simulation, contract-based RPG and squad combat. Recent life-sim work added event-driven goals, career progression and a player wallet.
+`TypeScript` `Next.js` `Three.js` `PostgreSQL` `Prisma`
 
-**Verified:** PostgreSQL integration tests, database restores, safe retries after lost responses and production builds in CI. Live payments and deployment are pending.
+### [Orbit](https://github.com/kpizzy812/orbit-agent-orchestrator) · Open source
 
-`TypeScript` `NestJS` `Next.js` `PostgreSQL` `Prisma` `Docker`
+Orbit lets developers run coding agents from Telegram. Two of my merged fixes cover what happens after a restart. The bot [protects saved state if it can't read it](https://github.com/kpizzy812/orbit-agent-orchestrator/pull/1) and [keeps updates in order](https://github.com/kpizzy812/orbit-agent-orchestrator/pull/2) when delivery resumes.
 
-</td>
-</tr>
-<tr>
-<td colspan="2" valign="top">
+[View my contributions](https://github.com/kpizzy812/orbit-agent-orchestrator/pulls?q=is%3Apr+author%3Amarcshyne)
 
-### Browser MMORPG — multiplayer gameplay and 3D client
+### Investment Core · Game development platform
 
-Contributed quests, progression, equipment effects and responsive HUD improvements to a real-time browser MMORPG. Prototyped a co-op escort event with server-driven encounters and contribution-based rewards, then tested it with multiple WebSocket clients.
+I built a shared backend for three local game prototypes covering life simulation, role-playing and squad combat. They reuse the same quest, shop and reward systems. Each game keeps its players and economy in a separate database.
 
-`TypeScript` `Node.js` `WebSocket` `Babylon.js` `Vite` `Vitest` `Playwright`
+The admin console copies a game's settings into a clean sandbox for balance tests. In CI, I test database restores and check that retrying a request after a lost response doesn't grant a reward twice.
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+`TypeScript` `NestJS` `Next.js` `PostgreSQL` `Docker`
 
-### [GMM STORE](https://gmmstore.com) — live commerce platform
+## More work
 
-Merch storefront with catalog, checkout, customer accounts, order management, payment integrations and interactive 3D product views.
-
-`Next.js` `React` `Prisma` `PostgreSQL` `3D`
-
-</td>
-<td width="50%" valign="top">
-
-### Fortune City — Telegram Mini App
-
-Contributed game UI, 3D previews and recoverable funding flows to a Telegram game with a server-side economy and Solana integration.
-
-`Next.js` `NestJS` `Prisma` `PostgreSQL` `Solana`
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### GOJO — AI operations
-
-Private Telegram system for persistent tasks, shared memory, guarded GitHub work and approval-gated content publishing. Its lightweight publishing workflow is live; coding workflows are part of the wider system.
-
-`TypeScript` `Codex` `Telegram` `SQLite` `Linux sandboxing`
-
-</td>
-<td width="50%" valign="top">
-
-### HASHGRID — on-chain GPU economy
-
-Wallet-connected game with GPU infrastructure, upgrades, repair, rewards, withdrawals and referrals.
-
-`Solana` `Anchor` `Rust` `React` `Node.js`
-
-</td>
-</tr>
-</table>
-
-<p align="center"><sub>Most source repositories are private. Project status is described above; the GMM Store link opens the public site.</sub></p>
-
-## Engineering experience
-
-- **Real-time games** — WebSocket state sync, server-side combat and rewards, inventory and progression.
-- **Full-stack development** — React and Next.js interfaces, TypeScript and Python services, PostgreSQL data models and project-scoped APIs.
-- **Accounting and recovery** — transactional ledgers, idempotent writes, database migrations and recovery drills with populated databases.
-- **Testing and CI** — desktop and mobile browser tests, scripted multiplayer sessions, sustained-load tests and GitHub Actions.
-- **AI and Telegram automation** — persistent jobs, shared memory, moderation workflows and approval-gated agent actions.
-- **Browser 3D** — Babylon.js material and equipment effects, Blender asset workflows and interactive product viewers.
+- **Browser MMORPG** — I contributed quests, equipment effects and creature animations in Babylon.js. I also prototyped a co-op escort event and tested reward sharing with multiple WebSocket clients.
+- **Fortune City** — I built server-side Blackjack and Rocket for a Telegram Mini App. The server records each Blackjack move so players can resume an interrupted round.
+- **GOJO** — My private Telegram assistant tracks coding tasks and prepares channel posts. I can preview exactly what will go out before approving publication.
+- **[GMM Store](https://gmmstore.com)** — I built a merch storefront with interactive 3D product views, music videos, checkout and order tracking.
+- **Lead management** — I added profile editing and bounded retries for background jobs in a Telegram CRM.
+- **HashGrid** — I built a Solana game where players manage a virtual GPU fleet, upgrade hardware and earn rewards.
 
 ## Working set
+
+I work in **TypeScript, Python and Rust**. I use Playwright for browser tests, scripted WebSocket clients for multiplayer sessions and GitHub Actions for integration tests and builds.
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=ts,python,rust,react,nextjs,fastapi,postgres,redis,docker,git&theme=dark&perline=10" alt="TypeScript, Python, Rust, React, Next.js, FastAPI, PostgreSQL, Redis, Docker and Git" />
